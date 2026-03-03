@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sony ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+font-family:'Comic Sans MS',cursive;
+text-align:center;
+overflow:hidden;
+background:#111;
+color:#f5f5f5;
+}
+
+/* ===== INTRO SCREEN ===== */
+#intro{
+position:fixed;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#startBtn{
+position:absolute;
+bottom:60px;
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:10px;
+background:#ff1744;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,0,0,0.6);
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+/* ===== MAIN CONTENT ===== */
+#mainContent{
+display:none;
+height:100vh;
+overflow:hidden;
+}
+
+/* SRK Style Pose */
+#srk{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+font-size:100px;
+opacity:0.08;
+animation:slowPose 6s infinite alternate ease-in-out;
+}
+
+@keyframes slowPose{
+from{transform:translateX(-50%) scale(1);}
+to{transform:translateX(-50%) scale(1.1);}
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+font-size:22px;
+animation:float 6s linear infinite;
+opacity:0.6;
+}
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Buttons */
+.buttons{
+margin-top:40px;
+position:relative;
+height:120px;
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+position:absolute;
+transition:0.3s;
+color:white;
+}
+
+#yesBtn{
+background:#00c853;
+left:30%;
+}
+
+#noBtn{
+background:#d50000;
+left:55%;
+}
+
+/* Teddy */
+#teddy{
+width:180px;
+margin-top:40px;
+transition:0.5s;
+}
+
+.jump{
+animation:jump 0.6s infinite alternate;
+}
+
+@keyframes jump{
+from{transform:translateY(0);}
+to{transform:translateY(-20px);}
+}
+
+/* Big Teddy */
+#bigTeddy{
+width:260px;
+margin-top:20px;
+display:none;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{filter:drop-shadow(0 0 5px white);}
+to{filter:drop-shadow(0 0 25px pink);}
+}
+
+/* Fireworks */
+.firework{
+position:fixed;
+font-size:30px;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(0);}
+100%{transform:scale(4);opacity:0;}
+}
+
+/* Confetti */
+.confetti{
+position:fixed;
+font-size:20px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+<h1>✨ A Special Surprise For Sony ✨</h1>
+<p>Some love stories deserve a grand beginning...</p>
+<button id="startBtn">Tap To Begin ❤️</button>
+</div>
+
+<!-- MAIN -->
+<div id="mainContent">
+
+<h1 id="question">Will you be my Valentine? 💖</h1>
+
+<div class="buttons">
+<button id="yesBtn">YES 💚</button>
+<button id="noBtn">NO ❤️</button>
+</div>
+
+<img id="teddy" src="https://i.imgur.com/9M0bKQK.png">
+<div id="plea"></div>
+
+<img id="bigTeddy" src="https://i.imgur.com/n8SN8ZS.png">
+
+<div id="srk">🤲</div>
+
+<!-- Instrumental Music (YouTube Embed) -->
+<iframe
+id="music"
+width="0"
+height="0"
+src="https://www.youtube.com/embed/8v-TWxPWIWc?autoplay=0&loop=1&playlist=8v-TWxPWIWc"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+</div>
+
+<script>
+
+/* Start Button */
+const intro=document.getElementById("intro");
+const main=document.getElementById("mainContent");
+const music=document.getElementById("music");
+
+document.getElementById("startBtn").onclick=function(){
+intro.style.display="none";
+main.style.display="block";
+
+/* Start instrumental music after user tap */
+music.src="https://www.youtube.com/embed/8v-TWxPWIWc?autoplay=1&loop=1&playlist=8v-TWxPWIWc";
+}
+
+/* Floating Hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+
+let noCount=0;
+let yesScale=1;
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const teddy=document.getElementById("teddy");
+const bigTeddy=document.getElementById("bigTeddy");
+const plea=document.getElementById("plea");
+const question=document.getElementById("question");
+
+noBtn.onclick=function(){
+noCount++;
+yesScale+=0.3;
+yesBtn.style.transform="scale("+yesScale+")";
+plea.innerText="Please Sony 🥺 Ek baar soch lo ❤️";
+
+if(yesScale>3){
+yesBtn.style.position="fixed";
+yesBtn.style.left="0";
+yesBtn.style.top="0";
+yesBtn.style.width="100vw";
+yesBtn.style.height="100vh";
+yesBtn.style.fontSize="40px";
+noBtn.style.display="none";
+}
+}
+
+yesBtn.onclick=function(){
+question.innerHTML="Sony Sony, will you marry me? 💍<br><br>- P-I-N-A-K-I ❤️";
+teddy.classList.add("jump");
+plea.innerText="She said YES!!! 💖✨";
+bigTeddy.style.display="block";
+
+/* Fireworks */
+for(let i=0;i<20;i++){
+let fw=document.createElement("div");
+fw.innerHTML="🎆";
+fw.className="firework";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*60+"vh";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+
+/* Confetti */
+for(let i=0;i<50;i++){
+let conf=document.createElement("div");
+conf.innerHTML="🎉";
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),3000);
+}
+}
+
+</script>
+
+</body>
+</html>
